@@ -20,26 +20,40 @@ def readfile(filename):
             print("welcome you have nothing to do today")
             return content
         else:
-            print("hello you have some thing in you list: ", content)
+            print("you have some thing in you list: ", content)
             return content
 
 def filewright(filename, content):
     file = open(filename, 'w')
     file.write(content)
     file.close()
-
 def setup():
-    contains = readfile("list.txt")
     cont = True
     while cont:
-        user = input("pleses type a:add, d:delete, r:rename, or q:quit")
+        contains = readfile("list.txt")
+        user = input("pleses type a:add, d:delete, or q:quit ")
         if user == "a":
             add = input("add new item: ")
             contains = contains + add
             filewright("list.txt", contains)
+
         elif user == "d":
             delete = input("delete item: ")
-            if
+            if delete in contains:
+                contains = contains.replace(delete, "")
+                filewright("list.txt", contains)
+                print("found")
+
+            else:
+                print("not found")
+        elif user == "q":
+            print("good bye")
+            cont = False
+
+        else:
+            print("please enter valid input")
+
+
 
 
 
