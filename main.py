@@ -1,6 +1,4 @@
-import contextlib
 import os
-from operator import contains
 
 
 def fileexist(filename):
